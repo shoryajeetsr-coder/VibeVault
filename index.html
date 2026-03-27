@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stuffus Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">VibeVault</div>
+    <nav>
+      <a href="#">Brands</a>
+      <a href="#">Shop</a>
+      <a href="#">Blog</a>
+    </nav>
+    <div class="nav-icons">
+      <span>🔍</span>
+      <span onclick="openCart()">🛒 <span id="cartCount">0</span></span>
+      <span>👤</span>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Categories</h3>
+      <span onclick="toggleSidebar()">✖</span>
+    </div>
+    <ul>
+      <li onclick="filterCategory('all')">All</li>
+      <li onclick="filterCategory('electronics')">Electronics</li>
+      <li onclick="filterCategory('jewelery')">Jewelery</li>
+      <li onclick="filterCategory(`men's clothing`)">Men</li>
+      <li onclick="filterCategory(`women's clothing`)">Women</li>
+    </ul>
+  </aside>
+
+  <section class="hero">
+    <div class="overlay">
+      <h1>Shop</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <main class="products">
+      <div class="top-bar">
+        <h2>Give All You Need</h2>
+        <button class="category-btn" onclick="toggleSidebar()">☰ Category</button>
+        <div>
+          <input type="text" placeholder="Search..." oninput="searchProducts(this.value)" />
+          <select onchange="sortProducts(this.value)">
+            <option value="low">Low → High</option>
+            <option value="high">High → Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+  </div>
+
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <span onclick="closeCart()">✖</span>
+      </div>
+      <div id="cartItems" class="cart-grid"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <h4>About</h4>
+      <p>Blog</p>
+      <p>Meet The Team</p>
+      <p>Contact Us</p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p>Contact Us</p>
+      <p>Shipping</p>
+      <p>Return</p>
+      <p>FAQ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
